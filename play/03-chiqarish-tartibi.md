@@ -19,9 +19,9 @@
 | Do'kon matnlari | **Tayyorlandi:** `01-dokon-matnlari.md` |
 
 ## B. Hal qilishingiz shart bo'lgan masalalar (kod bilan hal bo'lmaydi)
-1. **Ovoz modeli litsenziyasi.** `vits_uzbek.onnx` qaysi asosda o'qitilgan? Meta MMS asosida bo'lsa CC-BY-NC (tijoriy emas): reklama va Pro xarid bilan mos kelmaydi, Play'ga qo'yish huquqiy xavf. Model egasidan yozma ruxsat yoki tijoriy litsenziyali model kerak. Whisper modellari MIT — muammo yo'q.
+1. **Ovoz modeli litsenziyasi — hal qilingan.** Ilova **Ovoz TTS v1** (OvozAI, Apache-2.0) bilan ishlaydi; model APK ichida. Eski VITS (MMS asosli, CC-BY-NC) olib tashlangan. Apache-2.0 talabi: litsenziya matni ilova ichida (Sozlamalar → Ochiq litsenziyalar). Whisper modellari MIT — muammo yo'q.
 2. **Repo egasi va email.** Maxfiylik siyosati va Play'dagi aloqa emaili `shoirjon0123@gmail.com`. Bu sizniki ekanini tekshiring. Kodda standart repo `mamazokirov1/DublajUz-new` yozilgan; CI haqiqiy repo nomini o'zi uzatadi, lekin GitHub Pages URL'i haqiqiy repo uchun ishlashini brauzerda tekshiring.
-3. **Repo ochiq (public)** bo'lishi kerak: GitHub Pages (bepul) va `models-v1` yuklashi uchun.
+3. **Repo ochiq (public)** bo'lishi kerak: GitHub Pages (bepul) uchun.
 4. **Tekshiruvchi uchun test AI kaliti** (App access).
 5. **AI kontent xabari ilova ichida to'liq emas.** Play siyosati «ilovadan chiqmasdan» xabar berishni talab qiladi; hozirgi tugma email ilovasini ochadi. Siyosat misollari chatbot va matn/rasm/video generatsiyasini sanaydi, TTS dublyaj aniq tilga olinmagan, shuning uchun xavf past. Rad etilsa, yechim: oddiy server/Google Form'ga ilova ichidan POST.
 6. **Yangi shaxsiy akkaunt** (2023-11-13 dan keyin ochilgan): Production'dan oldin yopiq testda **kamida 12 tester, uzluksiz 14 kun** bo'lishi shart ([Play yordam](https://support.google.com/googleplay/android-developer/answer/14151465)). Tashkilot akkauntiga bu qo'llanmaydi.

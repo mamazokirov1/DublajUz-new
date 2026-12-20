@@ -20,6 +20,12 @@ class DublajApp : Application(), ViewModelStoreOwner {
             Timber.plant(Timber.DebugTree())
         }
         uz.dublaj.util.CrashLogger.install(this)
+        // Ovoz modeli APK ichida: birinchi ishga tushishda (yoki yangilanganda) ilova papkasiga ko'chiriladi
+        try {
+            uz.dublaj.util.AssetModelInstaller.installIfNeeded(this, uz.dublaj.util.WorkDir(this))
+        } catch (e: Throwable) {
+            Timber.w(e, "Ovoz modelini o'rnatib bo'lmadi")
+        }
         // AdsManager.init — rozilikdan keyin MainActivity'da (ConsentManager)
         BillingManager.start(this)
     }

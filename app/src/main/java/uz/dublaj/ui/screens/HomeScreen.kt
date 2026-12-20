@@ -529,7 +529,7 @@ fun HomeScreen(
                     )
                     if (!ttsOk) {
                         Text(
-                            "O'zbekcha ovoz komponenti kerak. Yuklash uchun internet (Wi-Fi tavsiya) kerak.",
+                            "O'zbekcha ovoz komponenti topilmadi. Sozlamalarda «Ovozni qayta o'rnatish» ni bosing.",
                             style = MaterialTheme.typography.bodySmall, color = cs.tertiary
                         )
                         Button(
@@ -873,7 +873,7 @@ private fun hintFor(message: String): String? {
     val m = message.lowercase()
     return when {
         "vits" in m || "ovoz komponenti" in m || "onnx" in m ->
-            "Sozlamalar → «Ovozni internetdan yuklash» ni bosing (.onnx + .json)."
+            "Sozlamalar → «Ovozni qayta o'rnatish» ni bosing."
         "gemini" in m || "api" in m || "kalit" in m || "401" in m || "403" in m ->
             "Sozlamalar → Tarjima (AI): provayder + API kalit. Google AI Studio dan bepul kalit oling."
         "internet" in m || "unable to resolve" in m || "failed to connect" in m || "timeout" in m || "network" in m ->

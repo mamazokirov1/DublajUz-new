@@ -17,18 +17,12 @@ object StorageScanner {
     private val WHISPER_BY_FILE: Map<String, WhisperRecognizer.Companion.ModelInfo> =
         WhisperRecognizer.MODEL_OPTIONS.associateBy { it.fileName }
 
-    class ScanResult(
-        val whisper: Map<String, DocumentFile>,
-        val vitsModel: DocumentFile?,
-        val vitsConfig: DocumentFile?
-    )
+    class ScanResult(val whisper: Map<String, DocumentFile>)
 
     class ImportReport(val copied: Int, val found: Int, val notFound: List<String>)
 
     private fun scan(root: DocumentFile): ScanResult {
         val whisper = HashMap<String, DocumentFile>()
-        var vitsModel: DocumentFile? = null
-        var vitsConfig: DocumentFile? = null
         var visited = 0
 
         fun visit(dir: DocumentFile, depth: Int) {
@@ -40,16 +34,12 @@ object StorageScanner {
                     visit(f, depth + 1)
                 } else if (name in WHISPER_BY_FILE) {
                     whisper.putIfAbsent(name, f)
-                } else if (name == "vits_uzbek.onnx" || name.endsWith("_uzbek.onnx")) {
-                    if (vitsModel == null || f.length() > (vitsModel?.length() ?: 0)) vitsModel = f
-                } else if (name == "uz_tts_base.json" || (name.contains("tts") && name.endsWith(".json"))) {
-                    if (vitsConfig == null) vitsConfig = f
                 }
             }
         }
         visit(root, 0)
-        Timber.i("Scan: whisper=${whisper.keys} vits=${vitsModel?.name} cfg=${vitsConfig?.name} visited=$visited")
-        return ScanResult(whisper, vitsModel, vitsConfig)
+        Timber.i("Scan: whisper=${whisper.keys} visited=$visited")
+        return ScanResult(whisper)
     }
 
     /** Tanlangan papkadan topilgan modellarni nusxalaydi (bor va to'liq bo'lsa o'tkazib yuboradi). */
@@ -75,18 +65,6 @@ object StorageScanner {
             copy(context, src, dest, "Matn aniqlash (${info.id})", onProgress); copied++
         }
 
-        if (r.vitsModel == null) notFound.add("O'zbekcha ovoz fayli (vits_uzbek.onnx)")
-        r.vitsModel?.let {
-            found++
-            val dest = java.io.File(work.models, "vits_uzbek.onnx")
-            if (!isSame(it, dest)) { copy(context, it, dest, "O'zbekcha ovoz", onProgress); copied++ }
-        }
-        if (r.vitsConfig == null) notFound.add("Ovoz sozlama fayli (uz_tts_base.json)")
-        r.vitsConfig?.let {
-            found++
-            val dest = java.io.File(work.models, "uz_tts_base.json")
-            if (!isSame(it, dest)) { copy(context, it, dest, "Ovoz sozlamasi", onProgress); copied++ }
-        }
         return ImportReport(copied, found, notFound)
     }
 

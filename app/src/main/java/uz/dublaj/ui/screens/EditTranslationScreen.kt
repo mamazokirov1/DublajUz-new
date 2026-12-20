@@ -741,7 +741,7 @@ private fun UnitCard(
             if (!unit.hasUserVoice && ((unit.engine == "gemini" && !geminiOk) || (unit.engine == "onnx" && !onnxOk))) {
                 Text(
                     if (unit.engine == "gemini") "Gemini kaliti yo'q (Sozlamalar → Tarjima). Dublyajda ONNX ishlatiladi."
-                    else "ONNX ovoz fayllari yo'q (Sozlamalar → Ovoz).",
+                    else "Oflayn ovoz topilmadi (Sozlamalar → Ovozni qayta o'rnatish).",
                     style = MaterialTheme.typography.bodySmall,
                     color = cs.error
                 )

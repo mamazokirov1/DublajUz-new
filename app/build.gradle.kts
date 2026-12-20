@@ -134,6 +134,11 @@ android {
         language { enableSplit = false }
     }
 
+    // Ovoz modeli (.onnx) siqilmasin: ochilishi tez bo'ladi, hajmi aniq o'lchanadi (AssetModelInstaller)
+    androidResources {
+        noCompress += listOf("onnx", "json")
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -187,4 +192,5 @@ dependencies {
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+    testImplementation("junit:junit:4.13.2")
 }

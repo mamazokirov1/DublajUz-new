@@ -807,7 +807,7 @@ private fun RevoiceDialog(
                     if (!engineReady) {
                         Text(
                             if (engine == ClipRevoicer.ENGINE_GEMINI) "Gemini kaliti kiritilmagan (Sozlamalar → Tarjima)."
-                            else "ONNX ovoz fayllari yo'q (Sozlamalar → Ovoz).",
+                            else "Oflayn ovoz topilmadi (Sozlamalar → Ovozni qayta o'rnatish).",
                             style = MaterialTheme.typography.bodySmall, color = cs.error
                         )
                     }

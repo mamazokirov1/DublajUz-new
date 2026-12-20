@@ -237,7 +237,7 @@ class PipelineViewModel : ViewModel() {
         if (text.isBlank()) { toast("Avval matn kiriting"); return }
         if (UsageStore.canDub(app, _config.value.isPro) != null) { showLimitPrompt(); return }
         if (isBusy) { toast("Hozir boshqa jarayon ketyapti. Tugashini kuting yoki bekor qiling."); return }
-        if (!_models.value.vits) { toast("Avval Sozlamalarda o'zbekcha ovoz fayllarini qo'shing"); return }
+        if (!_models.value.vits) { toast("Ovoz komponenti topilmadi. Sozlamalarda «Ovozni qayta o'rnatish» ni bosing"); return }
         releasePreview()
         _audioResult.value = null
         launchTask(context, "Matnni ovozlashtirish") {
@@ -1065,7 +1065,7 @@ class PipelineViewModel : ViewModel() {
             "joy" in m || "space" in m || "xotira" in m || "enospc" in m ->
                 "Telefonda bo'sh joy yetarli emas. Sozlamalar → Xotira dan tozalang."
             "vits" in m || "onnx" in m || "ovoz komponenti" in m ->
-                "Ovoz modeli yo'q. Sozlamalarda «Ovozni internetdan yuklash» ni bosing."
+                "Ovoz modeli topilmadi. Sozlamalarda «Ovozni qayta o'rnatish» ni bosing."
             "whisper" in m || "matn aniqlash" in m ->
                 "Matn aniqlash modeli yo'q. Sozlamalarda Whisper yuklang."
             "bekor" in m || "cancel" in m -> "Bekor qilindi."
@@ -1314,17 +1314,6 @@ class PipelineViewModel : ViewModel() {
         val id = _config.value.whisperModel
         launchModelTask(app, "Matn aniqlash fayli qo'shilmoqda…") { pipeline.importWhisper(app, uri, id) }
     }
-
-    fun importVitsModel(context: Context, uri: Uri) {
-        val app = context.applicationContext
-        launchModelTask(app, "O'zbekcha ovoz fayli qo'shilmoqda…") { pipeline.importVitsModel(app, uri) }
-    }
-
-    fun importVitsConfig(context: Context, uri: Uri) {
-        val app = context.applicationContext
-        launchModelTask(app, "Ovoz sozlama fayli qo'shilmoqda…") { pipeline.importVitsConfig(app, uri) }
-    }
-
 
     /** Foydalanuvchi tanlagan papkadan modellarni topib qo'shadi (SAF). */
     fun importFromTree(context: Context, tree: Uri) {

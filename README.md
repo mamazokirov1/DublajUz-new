@@ -1,6 +1,6 @@
 # DublajUz (Android)
 
-Offline o'zbekcha video dublyaj: **Whisper (STT) → AI tarjima (Gemini, OpenAI/ChatGPT, Claude, DeepSeek, Groq, OpenRouter, Mistral yoki o'zingizning OpenAI-mos serveringiz) → tahrir → VITS (o'zbek TTS) → MP4**.
+Offline o'zbekcha video dublyaj: **Whisper (STT) → AI tarjima (Gemini, OpenAI/ChatGPT, Claude, DeepSeek, Groq, OpenRouter, Mistral yoki o'zingizning OpenAI-mos serveringiz) → tahrir → Ovoz TTS v1 (o'zbek TTS) → MP4**.
 
 Matn aniqlash va ovoz sintezi telefonda offline ishlaydi. Tarjima uchun tanlangan AI provayderning API kaliti kerak (internet).
 
@@ -30,7 +30,7 @@ CI repodagi `gradle-wrapper.jar` ni ishlatmaydi — rasmiy Gradle 8.11.1 o'rnata
 **Sozlamalar** ekranida:
 - **Whisper**: model tanlang (base tavsiya) → *Yuklash* (yoki `ggml-*.bin` ni import).
 - **Gemini**: Onlayn tarjima yoqing va Google AI Studio'dan olingan API kalitini kiriting.
-- **VITS**: "Ovozni internetdan yuklash" (reliz `models-v1` dan) yoki `vits_uzbek.onnx` va `uz_tts_base.json` ni qo'lda import qiling. Reliz yaratish: `tools/publish_models.sh`.
+- **Ovoz (TTS)**: **Ovoz TTS v1** (OvozAI, Apache-2.0) APK ichida, alohida yuklash kerak emas. Build oldidan model `tools/fetch_voice_model.sh` bilan `assets/models/` ga yuklanadi (CI buni o'zi qiladi).
 - **Video tili**: Ru/En dan boshqa tillar uchun tilni aniq tanlang.
 
 So'ng: video tanlang → *Transkript + tarjima* → tahrirlang → *Tasdiqlash* → *Dublyaj qilish*.

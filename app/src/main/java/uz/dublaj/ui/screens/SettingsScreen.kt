@@ -88,12 +88,6 @@ fun SettingsScreen(
     val voiceRefPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         uri?.let { vm.importVoiceRef(context, it) }
     }
-    val vitsPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-        uri?.let { vm.importVitsModel(context, it) }
-    }
-    val vitsCfgPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-        uri?.let { vm.importVitsConfig(context, it) }
-    }
     val startAutoImport = rememberAutoImportAction(vm)
 
     Scaffold(
@@ -169,7 +163,7 @@ fun SettingsScreen(
                         }
                         stepLine(config.onlineReady, "1. Tarjima: pastdagi \"Tarjima (AI)\" bo'limida provayderni tanlab, kalit kiriting")
                         stepLine(models.whisper, "2. Matn aniqlash modelini yuklab oling (\"Yuklab olinadigan komponentlar\")")
-                        stepLine(models.vits, "3. O'zbekcha ovoz modelini yuklab oling (xuddi shu bo'limda)")
+                        stepLine(models.vits, "3. O'zbekcha ovoz ilova ichida: topilmasa «Ovozni qayta o'rnatish» ni bosing")
                         if (!setupDone) {
                             Text(
                                 "Har bir bo'lim ichida qadamma-qadam yo'riqnoma bor. Yo'riqnomani ochish uchun bo'lim sarlavhasini bosing.",
@@ -680,11 +674,9 @@ fun SettingsScreen(
 
                 HorizontalDivider()
                 Text("O'zbekcha ovoz", style = MaterialTheme.typography.titleMedium)
-                Text("Tarjimani o'zbekcha o'qiydigan ikki fayl: ovoz fayli (.onnx) va uning sozlama fayli (.json). Internetdan yuklash tavsiya etiladi (Wi-Fi bilan).", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
-                Button(onClick = { vm.downloadVits(context) }, enabled = !busy) { Text("Ovozni internetdan yuklash") }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    OutlinedButton(onClick = { vitsPicker.launch(arrayOf("*/*")) }, enabled = !busy) { Text("Ovoz fayli (.onnx)") }
-                    OutlinedButton(onClick = { vitsCfgPicker.launch(arrayOf("*/*")) }, enabled = !busy) { Text("Sozlama fayli (.json)") }
+                Text("O'zbekcha ovoz (Ovoz TTS v1) ilova ichida keladi, alohida yuklash kerak emas va internet talab qilmaydi.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                if (!models.vits) {
+                    Button(onClick = { vm.downloadVits(context) }, enabled = !busy) { Text("Ovozni qayta o'rnatish") }
                 }
             }
 
@@ -918,7 +910,7 @@ fun SettingsScreen(
                     }
                 }
                 if (!models.vits) {
-                    Text("Tinglash uchun avval o'zbekcha ovoz fayllarini qo'shing.", style = MaterialTheme.typography.bodySmall, color = cs.tertiary)
+                    Text("Ovoz komponenti topilmadi: «Ovozni qayta o'rnatish» ni bosing.", style = MaterialTheme.typography.bodySmall, color = cs.tertiary)
                 }
                 preview?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = cs.primary) }
                 Text(
@@ -1294,6 +1286,30 @@ fun SettingsScreen(
                     },
                     shape = MaterialTheme.shapes.medium
                 ) { Text("Maxfiylik siyosati") }
+                var showLic by remember { mutableStateOf(false) }
+                OutlinedButton(onClick = { showLic = true }, shape = MaterialTheme.shapes.medium) {
+                    Text("Ochiq litsenziyalar")
+                }
+                if (showLic) {
+                    val licText = remember {
+                        try {
+                            context.assets.open("licenses/NOTICES.txt").bufferedReader().use { it.readText() } + "\n" +
+                                context.assets.open("licenses/ovoz-tts-v1-LICENSE.txt").bufferedReader().use { it.readText() }
+                        } catch (_: Exception) {
+                            "Litsenziya matni topilmadi."
+                        }
+                    }
+                    AlertDialog(
+                        onDismissRequest = { showLic = false },
+                        title = { Text("Ochiq litsenziyalar") },
+                        text = {
+                            Column(Modifier.verticalScroll(rememberScrollState())) {
+                                Text(licText, style = MaterialTheme.typography.bodySmall)
+                            }
+                        },
+                        confirmButton = { TextButton(onClick = { showLic = false }) { Text("Yopish") } }
+                    )
+                }
                 var showRep by remember { mutableStateOf(false) }
                 var repWhy by remember { mutableStateOf("Haqoratli yoki zo'ravonlik") }
                 var repNote by remember { mutableStateOf("") }

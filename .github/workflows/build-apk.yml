@@ -47,6 +47,11 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
+      # O'zbekcha ovoz modeli (Ovoz TTS v1, Apache-2.0) APK/AAB ichiga kiradi: aniq commit'dan yuklanadi
+      # va to'liqligi tekshiriladi (uzilgan fayl bo'lsa build shu yerda yiqiladi).
+      - name: Fetch bundled voice model (Ovoz TTS v1)
+        run: bash tools/fetch_voice_model.sh
+
       # ---------------------------------------------------------------- TEST APK (debug)
       - name: Build Debug APK
         run: gradle assembleDebug -PbuildNumber=${{ github.run_number }} -PgithubRepo=${{ github.repository }} --stacktrace

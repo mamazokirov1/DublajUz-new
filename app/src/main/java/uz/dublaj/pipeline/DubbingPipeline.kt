@@ -98,21 +98,20 @@ class DubbingPipeline {
         ) { d, t -> checkCancelled(); onProgress(d, t) }
     }
 
-    /** O'zbekcha ovoz modelini (GitHub Release) yuklaydi. */
+    /** O'zbekcha ovoz APK ichida: «qayta o'rnatish» uni ilova ichidagi nusxadan qayta tiklaydi (internet kerak emas). */
     fun downloadVits(context: Context, onProgress: (Long, Long) -> Unit) {
         val dir = ensure(context)
-        uz.dublaj.tts.VitsDownloader.download(dir) { d, t -> checkCancelled(); onProgress(d, t) }
+        onProgress(0L, 0L)
+        uz.dublaj.util.AssetModelInstaller.installIfNeeded(context.applicationContext, dir, force = true)
+        if (!VitsSynthesizer.isReady(dir)) {
+            throw IllegalStateException("Ovoz komponentini tiklab bo'lmadi. Ilovani qayta o'rnating.")
+        }
     }
 
     fun importWhisper(context: Context, uri: Uri, modelId: String) {
         val dir = ensure(context)
         val wi = WhisperRecognizer.info(modelId)
         ModelImporter.importFile(context, uri, WhisperRecognizer.defaultModelFile(dir, wi.id), wi.minBytes)
-    }
-
-    fun importVitsModel(context: Context, uri: Uri) {
-        val (m, _) = VitsSynthesizer.modelFiles(ensure(context))
-        ModelImporter.importFile(context, uri, m, 100_000)
     }
 
     /** Klonlash uchun namuna ovoz faylini saqlaydi. Qaytaradi: fayl nomi. */
@@ -130,16 +129,11 @@ class DubbingPipeline {
         return name
     }
 
-    fun importVitsConfig(context: Context, uri: Uri) {
-        val (_, c) = VitsSynthesizer.modelFiles(ensure(context))
-        ModelImporter.importFile(context, uri, c, 10)
-    }
-
     /** Ovozni tinglab ko'rish uchun TTS modelini yuklaydi (ViewModel keshlaydi). */
     fun loadPreviewSynth(context: Context, config: AppConfig): VitsSynthesizer {
         val dir = ensure(context)
         if (!VitsSynthesizer.isReady(dir)) {
-            throw IllegalStateException("O'zbekcha ovoz komponenti yo'q. Sozlamalarda ovoz fayllarini (.onnx va .json) qo'shing.")
+            throw IllegalStateException("Ovoz komponenti topilmadi. Sozlamalarda «Ovozni qayta o'rnatish» ni bosing yoki ilovani qayta o'rnating.")
         }
         return VitsSynthesizer.load(
             dir, TextNormalizer.fromAssets(context.applicationContext),
@@ -862,7 +856,7 @@ class DubbingPipeline {
         val needGem = useGem || (hasKey && units.any { it.engine == "gemini" && !it.hasUserVoice })
         if (!vitsOk && units.any { it.engine == "onnx" && it.uzText.isNotBlank() && !it.hasUserVoice }) {
             throw IllegalStateException(
-                "Ba'zi gaplar ONNX ovoziga belgilangan, lekin ONNX ovoz komponenti yo'q. Sozlamalarda ovoz fayllarini qo'shing yoki ularni «Avto»/Gemini ga o'tkazing."
+                "Ba'zi gaplar ONNX ovoziga belgilangan, lekin ONNX ovoz komponenti topilmadi. Sozlamalarda «Ovozni qayta o'rnatish» ni bosing yoki ularni «Avto»/Gemini ga o'tkazing."
             )
         }
         if (config.voiceEngine == "gemini" && !useGem && !vitsOk && !useCb) {
@@ -870,7 +864,7 @@ class DubbingPipeline {
         }
         if (!useCb && !vitsOk && !useGem) {
             throw IllegalStateException(
-                "O'zbekcha ovoz komponenti yo'q. Sozlamalarda ovoz fayllarini (.onnx va .json) qo'shing."
+                "Ovoz komponenti topilmadi. Sozlamalarda «Ovozni qayta o'rnatish» ni bosing yoki ilovani qayta o'rnating."
             )
         }
         val cbRef: File? = if (useCb) {
@@ -1315,7 +1309,7 @@ class DubbingPipeline {
         val progress = wrap(onProgress)
         val dir = ensure(context)
         if (!VitsSynthesizer.isReady(dir)) {
-            throw IllegalStateException("O'zbekcha ovoz komponenti yo'q. Sozlamalarda ovoz fayllarini (.onnx va .json) qo'shing.")
+            throw IllegalStateException("Ovoz komponenti topilmadi. Sozlamalarda «Ovozni qayta o'rnatish» ni bosing yoki ilovani qayta o'rnating.")
         }
         val pieces = text.split(Regex("\\n+"))
             .flatMap { par -> if (par.isBlank()) emptyList() else VitsSynthesizer.splitText(par, 220) }

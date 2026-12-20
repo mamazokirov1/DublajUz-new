@@ -215,10 +215,10 @@ private fun ModelsPage(
     OnboardScaffold(
         icon = Icons.Filled.CloudDownload,
         title = "Kerakli komponentlar",
-        subtitle = "Matn aniqlash (Whisper) va o‘zbekcha ovoz (VITS) bir marta yuklanadi. Keyin offline ishlaydi."
+        subtitle = "Matn aniqlash (Whisper) bir marta yuklanadi, o‘zbekcha ovoz esa ilova ichida keladi. Keyin offline ishlaydi."
     ) {
         StatusLine("Matn aniqlash (Whisper)", whisperOk)
-        StatusLine("O‘zbekcha ovoz (VITS)", vitsOk)
+        StatusLine("O‘zbekcha ovoz (Ovoz TTS v1)", vitsOk)
         Spacer(Modifier.height(12.dp))
         if (!allOk) {
             Button(

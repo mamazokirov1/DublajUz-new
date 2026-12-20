@@ -17,7 +17,8 @@ build/
 *.pyc
 __pycache__/
 
-# Katta modellar GitHub'ga yuklanmasin (Sozlamalardan yuklanadi yoki import qilinadi)
+# Katta modellar GitHub'ga yuklanmasin. Ovoz modeli (ovoz-tts-v1.onnx) build oldidan
+# tools/fetch_voice_model.sh bilan assets/models/ ichiga yuklanadi va APK/AAB ichiga kiradi.
 app/src/main/assets/models/**/*.onnx
 app/src/main/assets/models/**/*.bin
 app/src/main/assets/models/nllb/

@@ -31,7 +31,7 @@
 - **Target audience:** 13+ (bolalar uchun emas).
 - **Content rating:** so'rovnomani to'ldiring. AI bilan yaratilgan ovoz borligini ko'rsating.
 - **Foreground service:** modellarni yuklash — `dataSync`; video qayta ishlash — `mediaProcessing` (Android 15+) / `dataSync` (10–14). Turlari `mediaProcessing` (Android 15+) va `dataSync` (Android 10–14). Tavsif: "Foydalanuvchi tanlagan videoni telefonda matnga aylantirish, tarjima va ovoz sintezi — bir necha daqiqa davom etadi; bildirishnomada ko'rinadi". Qisqa video (demo) so'rashi mumkin.
-- **App access:** ilova ishlashi uchun Gemini API kaliti va ovoz model fayllari kerak — tekshiruvchiga qo'llanma/test kalit bering (pastdagi "Muhim" ga qarang).
+- **App access:** o'zbekcha ovoz ilova ichida (alohida fayl kerak emas). Tarjima uchun AI API kaliti kerak — tekshiruvchiga qo'llanma/test kalit bering (pastdagi "Muhim" ga qarang).
 - **AI-generated content:** foydalanuvchi muammo/noo'rin natija haqida xabar bera olishi kerak — Sozlamalardagi "muammo hisoboti" shu uchun.
 
 ## F. Yuklash
@@ -41,9 +41,9 @@
 4. Har yangi yuklashda `versionCode` oshishi kerak — CI buni avtomatik qiladi (run raqami).
 
 ## Muhim (kod xatosi emas, mahsulot masalasi)
-- **Modellar (hal qilindi, lekin siz fayllarni yuklashingiz kerak):** ilova Whisper'ni Hugging Face'dan, o'zbekcha ovoz modelini (`vits_uzbek.onnx`, `uz_tts_base.json`) repo'ning **`models-v1`** relizidan yuklaydi. Reliz yaratish: `bash tools/publish_models.sh /sdcard/Download/vits_uzbek.onnx /sdcard/Download/uz_tts_base.json` (Termux'da `pkg install gh`, `gh auth login`). Yoki GitHub saytida: Releases → Draft a new release → tag `models-v1` → ikkala faylni biriktiring → **Set as a pre-release** → Publish. Repo ochiq (public) bo'lishi shart.
+- **Modellar:** o'zbekcha ovoz — **Ovoz TTS v1** (OvozAI, Apache-2.0, `ovoz-tts-v1.onnx` ~21 MB) — APK/AAB **ichiga qo'shilgan**: CI har build oldidan `tools/fetch_voice_model.sh` bilan aniq commit'dan yuklab, to'liqligini tekshiradi (uzilgan fayl bo'lsa build yiqiladi). Whisper modeli (MIT) foydalanuvchi so'rovi bilan Hugging Face'dan yuklanadi. Telefonda qo'lda tekshirish: `bash tools/fetch_voice_model.sh` (Termux).
 - **Gemini kaliti:** foydalanuvchi o'z kalitini kiritadi. Oddiy odamlar uchun qiyin; keyinchalik o'z backend'ingiz (kalit yashirin) yoki boshqa yechim o'ylash kerak.
-- **Litsenziya:** ommaviy repo'ga qo'yish — bu tarqatish. VITS modeli va Whisper modellari litsenziyasi tijoriy ilovaga ruxsat berishini tekshiring.
+- **Litsenziya:** Ovoz TTS v1 — Apache-2.0 (matni ilovada: Sozlamalar → Ochiq litsenziyalar, `assets/licenses/`). Whisper modellari — MIT. Model egasi (OvozAI) bilan tijoriy foydalanish shartlarini bir marta o'zingiz ham tasdiqlab qo'ying (model kartasidagi LICENSE va o'qitish ma'lumotlari manbasi).
 - **Pul olish:** Pro xaridni sotish uchun Play Console'da to'lov profili (merchant) kerak va mamlakatingiz qo'llab-quvvatlanishi lozim — Console'da tekshiring.
 
 ## Qo'shimcha (v11): Data safety va Pro
@@ -62,7 +62,7 @@
 - Tuzatildi: aralashmada ovoz qattiq qirqilardi (buzilish) — endi silliq limiter.
 - Yangi sozlamalar: Audio sifati (Standart / Yuqori 44.1 kHz, 160 kbps), ayol/erkak/bola tembri siljishi.
 - Yangi: Sozlamalar → Ilova haqida → "Maxfiylik siyosati" (`BuildConfig.PRIVACY_URL`). GitHub Pages yoqilganini tekshiring.
-- Qoldi (qo'lda): VITS modeli litsenziyasi (MMS asosida bo'lsa CC-BY-NC — reklama/Pro bilan mos emas), AdMob/Billing ID lari, Data safety, yopiq test (shaxsiy akkaunt: 12 tester × 14 kun).
+- Qoldi (qo'lda): AdMob/Billing ID lari, Data safety, yopiq test (shaxsiy akkaunt: 12 tester × 14 kun). Ovoz modeli litsenziyasi muammosi Ovoz TTS v1 (Apache-2.0) bilan hal qilindi.
 
 ## v15 (1-qism): sifat
 - Ovoz tezligi o'lchanadi (`VoiceCalibration`): tarjimaga "gapga necha belgi sig'adi" haqiqiy TTS tezligidan beriladi (avval qat'iy 16 belgi/s edi).
@@ -82,7 +82,7 @@
 ## v33: Play audit
 To'liq audit natijasi, do'kon matnlari, Data safety/Content rating javoblari va chiqarish tartibi `play/` papkasida:
 - `play/01-dokon-matnlari.md`, `play/02-app-content.md`, `play/03-chiqarish-tartibi.md`, `play/assets/` (ikona va banner).
-- Eng muhim ochiq masala: ovoz modeli litsenziyasi va yangi akkaunt uchun 12 tester × 14 kun yopiq test.
+- Eng muhim ochiq masala: yangi akkaunt uchun 12 tester × 14 kun yopiq test. Ovoz dvigateli endi ilova ichida va Apache-2.0.
 
 ## v34: dizayn va matn rejimi
 Yangi funksiyalar Data safety'ga ta'sir qilmaydi (yangi ruxsat yoki so'rov yo'q). Do'kon skrinshotlarini v34 dizayni bilan oling.

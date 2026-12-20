@@ -30,7 +30,7 @@ QANDAY ISHLAYDI
 4. Ilova ovoz yaratib, videoga joylaydi va tayyor MP4 ni saqlaydi.
 
 BILISHINGIZ KERAK
-• Tarjima uchun o'zingizning AI API kalitingiz kerak (masalan, Google AI Studio'dan bepul kalit olish mumkin). Birinchi ishga tushirishda ovoz modellari internetdan yuklab olinadi.
+• Tarjima uchun o'zingizning AI API kalitingiz kerak (masalan, Google AI Studio'dan bepul kalit olish mumkin). O'zbekcha ovoz ilova ichida (internetsiz ishlaydi); nutqni matnga aylantirish modeli birinchi ishga tushirishda bir marta yuklab olinadi.
 • Tarjima va ovoz sun'iy intellekt yordamida yaratiladi, xatolar bo'lishi mumkin: natijani ulashishdan oldin tekshiring.
 • Faqat o'zingizga tegishli yoki ruxsat berilgan videolarni dublyaj qiling. Boshqa kishining ovozini roziligisiz taqlid qilmang.
 • Bepul versiyada reklama bor va kunlik limit mavjud. Pro versiya (bir martalik xarid) reklamasiz va cheklovlarsiz ishlaydi.

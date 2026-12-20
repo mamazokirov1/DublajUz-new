@@ -286,7 +286,7 @@ fun TextToolsScreen(vm: PipelineViewModel, onBack: () -> Unit, onEdit: () -> Uni
                             }
                             if (!models.vits) {
                                 Text(
-                                    "O'zbekcha ovoz fayllari qo'shilmagan: Sozlamalar bo'limidan qo'shing.",
+                                    "Ovoz komponenti topilmadi: Sozlamalarda «Ovozni qayta o'rnatish» ni bosing.",
                                     style = MaterialTheme.typography.bodySmall, color = cs.tertiary
                                 )
                             }

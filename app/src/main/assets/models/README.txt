@@ -1,11 +1,9 @@
-Bu papkaga model fayllarini qo'yishingiz mumkin — APK ichiga kiradi.
+assets/models/ — APK ichiga kiradigan modellar.
 
-TAVSIYA:
-  ✓ uz_tts_base.json          (kichik)
-  ✓ vits_uzbek.onnx           (~50-200 MB, APK katta bo'ladi)
-  ✓ ggml-tiny.bin / ggml-base.bin  (~75-150 MB)
+  ovoz-tts-v1.json   (git'da)  Ovoz TTS v1 sozlamasi
+  ovoz-tts-v1.onnx   (~21 MB)  model; git'da EMAS, build oldidan yuklanadi:
+                               bash tools/fetch_voice_model.sh
+                               (GitHub Actions buni o'zi bajaradi)
 
-TAVSIYA ETILMAYDI (APK juda katta):
-  ✗ nllb butun papka (~1 GB) — Sozlamalardan yuklang yoki adb push
-
-Git LFS yoki release asset sifatida model berish yaxshiroq.
+Model: Ovoz TTS v1, OvozAI, Apache-2.0 — https://huggingface.co/ali10x/ovoz-tts-v1
+Litsenziya matni: assets/licenses/

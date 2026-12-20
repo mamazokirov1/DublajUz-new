@@ -113,7 +113,7 @@ object ClipRevoicer {
 
     private fun synthOnnx(app: Context, dir: WorkDir, text: String, role: String, cfg: AppConfig, slotSec: Double): VitsSynthesizer.SegmentAudio {
         if (!VitsSynthesizer.isReady(dir)) {
-            throw IllegalStateException("ONNX ovoz komponenti yo'q. Sozlamalarda ovoz fayllarini (.onnx va .json) qo'shing yoki Gemini ovozini tanlang.")
+            throw IllegalStateException("ONNX ovoz komponenti topilmadi. Sozlamalarda «Ovozni qayta o'rnatish» ni bosing yoki Gemini ovozini tanlang.")
         }
         val synth = VitsSynthesizer.load(
             dir, TextNormalizer.fromAssets(app),

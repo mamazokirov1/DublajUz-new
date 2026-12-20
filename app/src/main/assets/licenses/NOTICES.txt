@@ -1,0 +1,19 @@
+OCHIQ LITSENZIYALAR
+
+1) Ovoz TTS v1 — o'zbekcha ovoz modeli
+   © OvozAI. Apache License 2.0 (matni quyida).
+   Manba: https://huggingface.co/ali10x/ovoz-tts-v1
+   Ilovaga o'zgartirishsiz qo'shilgan (ovoz-tts-v1.onnx, ovoz-tts-v1.json). Matnni fonemalarga aylantiruvchi
+   frontend (uz-frontend.mjs) shu modelning rasmiy kodidan Kotlin'ga ko'chirilgan (UzFrontend.kt).
+
+2) ONNX Runtime (Microsoft) — MIT License
+   https://github.com/microsoft/onnxruntime
+
+3) whisper.cpp / OpenAI Whisper modellari (nutqni matnga aylantirish) — MIT License
+   https://github.com/ggml-org/whisper.cpp , https://github.com/openai/whisper
+
+4) AndroidX, Jetpack Compose, Media3, OkHttp, Timber, Kotlin coroutines — Apache License 2.0
+
+Apache License 2.0 matni: https://www.apache.org/licenses/LICENSE-2.0 (pastda to'liq keltirilgan).
+
+--------------------------------------------------------------------------------

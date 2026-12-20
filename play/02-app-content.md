@@ -13,7 +13,7 @@ Cheklangan funksiya: **bor**. Tarjima uchun AI API kaliti kerak. «Instructions�
 
 Ilova hisob/parol so'ramaydi. Tarjima uchun API kalit kerak:
 1. Sozlamalar → Tarjima (AI) → Gemini → kalitni kiriting: `<SIZNING TEST KALITINGIZ>`.
-2. Sozlamalar → Yuklab olinadigan komponentlar → Whisper va ovoz modelini yuklang (Wi-Fi).
+2. Sozlamalar → Yuklab olinadigan komponentlar → Whisper modelini yuklang (Wi-Fi). O'zbekcha ovoz ilova ichida, alohida yuklash kerak emas.
 3. Bosh ekran → Video tanlash (10–20 soniyalik, inglizcha nutq) → Tarjimani tasdiqlang → natija videosi chiqadi.
 Pro xarid: Play test xaridi (license tester).
 
@@ -47,7 +47,7 @@ Purchase history: ilova xaridni faqat Google Play Billing orqali telefonda teksh
 ## 7. Foreground service (Policy → App content → Foreground service permissions)
 Ikkita tur deklaratsiya qilinadi. Har biriga video (demo) kerak: ekran yozuvida dublyaj boshlang, bildirishnomada «Dublyaj ishlamoqda» ko'rinsin, ilovani fonga olib chiqing.
 
-- **Data sync** (`FOREGROUND_SERVICE_DATA_SYNC`): «Foydalanuvchi so'rovi bilan nutq va ovoz modellarini (Whisper, ONNX) internetdan yuklab olish va import qilish. Ish bir necha daqiqa davom etadi, bildirishnomada jarayon va «Bekor qilish» tugmasi ko'rinadi. Tizim vaqt limitiga yetsa (onTimeout) servis to'xtatiladi.»
+- **Data sync** (`FOREGROUND_SERVICE_DATA_SYNC`): «Foydalanuvchi so'rovi bilan nutqni aniqlash modelini (Whisper) internetdan yuklab olish va import qilish. Ish bir necha daqiqa davom etadi, bildirishnomada jarayon va «Bekor qilish» tugmasi ko'rinadi. Tizim vaqt limitiga yetsa (onTimeout) servis to'xtatiladi.»
 - **Media processing** (`FOREGROUND_SERVICE_MEDIA_PROCESSING`, Android 15+): «Foydalanuvchi tanlagan videoni telefonda qayta ishlash: nutqni matnga aylantirish, ovoz sintezi va video bilan birlashtirish (MP4). Jarayon foydalanuvchi ilovadan chiqib ketsa ham tugashi uchun kerak; bildirishnomada jarayon va «Bekor qilish» ko'rinadi.»
 
 ## 8. Ruxsatlar asoslari
